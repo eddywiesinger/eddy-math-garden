@@ -17,8 +17,12 @@ function prepareCanvas() {
   canvas = document.getElementById("canvas");
   context = canvas.getContext("2d");
 
+  var size = Math.min(Math.round(Math.min(window.innerWidth, window.innerHeight) * 0.8), 280);
+  canvas.width = size;
+  canvas.height = size;
+
   context.fillStyle = BACKGROUND_COLOR;
-  context.fillRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+  context.fillRect(0, 0, canvas.width, canvas.height);
 
   context.strokeStyle = LINE_COLOR;
   context.lineWidth = LINE_WIDTH;
@@ -44,8 +48,9 @@ function prepareCanvas() {
   canvas.addEventListener("touchstart", function (event) {
     // console.log("Touch Start");
     isPainting = true;
-    currentX = event.touches[0].clientX - canvas.offsetLeft;
-    currentY = event.touches[0].clientY - canvas.offsetTop;
+    var rect = canvas.getBoundingClientRect();
+    currentX = event.touches[0].clientX - rect.left;
+    currentY = event.touches[0].clientY - rect.top;
   });
 
   canvas.addEventListener("touchend", function (event) {
@@ -69,17 +74,20 @@ function prepareCanvas() {
     draw();
   });
 
-  document.addEventListener("touchmove", function (event) {
+  canvas.addEventListener("touchmove", function (event) {
+    if (isPainting) event.preventDefault();
+
     previousX = currentX;
     previousY = currentY;
 
-    currentX = event.touches[0].clientX - canvas.offsetLeft;
-    currentY = event.touches[0].clientY - canvas.offsetTop;
+    var rect = canvas.getBoundingClientRect();
+    currentX = event.touches[0].clientX - rect.left;
+    currentY = event.touches[0].clientY - rect.top;
 
     if (!isPainting) return;
 
     draw();
-  });
+  }, { passive: false });
 }
 
 function draw() {
@@ -96,5 +104,5 @@ function clearCanvas() {
   previousX = 0;
   previousY = 0;
 
-  context.fillRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+  context.fillRect(0, 0, canvas.width, canvas.height);
 }

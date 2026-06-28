@@ -61,3 +61,26 @@ h2 {
   background-color: #242e6b;
   color: #ffffff;
 }
+
+@media (max-width: 600px) {
+  h1,
+  h2 {
+    font-size: 18vw;
+  }
+
+  #title {
+    line-height: 1;
+    margin-bottom: 0;
+  }
+
+  .container {
+    padding: 20px 0;
+  }
+
+  .btn {
+    font-size: 12vw;
+    line-height: 1.4;
+    padding: 8px 24px 0 24px;
+    border-radius: 14px;
+  }
+}
